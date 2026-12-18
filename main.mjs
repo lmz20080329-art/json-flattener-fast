@@ -21,6 +21,8 @@ import { join } from "node:path";
 //   rank and build the line from comma runs instead of allocating and
 //   joining a mostly-empty array per row.
 // - Lines are written in batches rather than as one giant string.
+// - Column order is JavaScript's default string sort (UTF-16 code units),
+//   applied once to the interned names; rows then emit by column rank.
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
